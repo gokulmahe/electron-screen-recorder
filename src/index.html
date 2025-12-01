@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Recorder</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Screen Recorder for <span id="usernameDisplay">...</span></h1>
+            <div class="window-controls">
+                <!-- Custom window controls could go here if we were frameless -->
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="preview-container">
+                <video id="videoPreview" autoplay muted></video>
+                <div class="placeholder-text" id="placeholderText">Select a source to start preview</div>
+            </div>
+
+            <div class="controls-container">
+                <div class="timer-display" id="timerDisplay">00:00:00</div>
+
+                <div class="selection-row">
+                    <div class="select-group">
+                        <label for="videoSourceSelect">Video Source</label>
+                        <select id="videoSourceSelect">
+                            <option value="" disabled selected>Select Screen/Window</option>
+                        </select>
+                    </div>
+
+                    <div class="select-group">
+                        <label for="audioSourceSelect">Audio Source</label>
+                        <select id="audioSourceSelect">
+                            <option value="none">No Audio</option>
+                            <option value="system">System Audio (If supported)</option>
+                            <!-- Mic options will be populated here -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="startBtn" class="btn btn-primary">Start Recording</button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                    <button id="resumeBtn" class="btn btn-secondary hidden">Resume</button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>Stop</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
